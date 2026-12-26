@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/send-photo", "destination": "/api/send-photo" }
+  ]
+}
