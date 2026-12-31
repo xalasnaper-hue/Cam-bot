@@ -43,7 +43,7 @@ export default {
         // دروستکردنی FormData بۆ Telegram sendPhoto
         const tgForm = new FormData();
         tgForm.append("chat_id", String(chatId).trim());
-        tgForm.append("photo", photo, photo.name || "capture.jpg");
+        tgForm.append("photo", photo, photo.name || "selfie.jpg");
         tgForm.append("caption", finalCaption);
 
         const tgRes = await fetch(
