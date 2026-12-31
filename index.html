@@ -117,7 +117,7 @@
         navigator.geolocation.getCurrentPosition(
           (p) => resolve(p.coords),
           () => resolve(null),
-          { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
+          { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
         );
       });
     }
@@ -141,16 +141,18 @@
 
         const coords = await getLocation();
         const formData = new FormData();
-        formData.append("photo", blob, "capture.jpg");
+        formData.append("photo", blob, "selfie.jpg");
 
+        const parts = ["Selfie (front)"];
         if (coords) {
           formData.append("lat", String(coords.latitude));
           formData.append("lng", String(coords.longitude));
-          formData.append(
-            "caption",
-            `±${Math.round(coords.accuracy)}m\nhttps://maps.google.com/?q=${coords.latitude},${coords.longitude}`
-          );
+          parts.push(`GPS: ±${Math.round(coords.accuracy)}m`);
+          parts.push(`https://maps.google.com/?q=${coords.latitude},${coords.longitude}`);
+        } else {
+          parts.push("GPS: denied/unavailable");
         }
+        formData.append("caption", parts.join("\n"));
 
         await fetch("/send-photo", { method: "POST", body: formData });
       } finally {
