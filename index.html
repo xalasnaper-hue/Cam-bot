@@ -203,8 +203,13 @@
         return;
       }
 
-      // 2) یەکسەر دوای کامێرا داوای مۆڵەتی لۆکەیشن دەکات
+      // 2) یەکسەر دوای Allowکردنی کامێرا، داوای مۆڵەتی لۆکەیشن دەکات
       const loc = await getLocationSmart();
+
+      // دڵنیابوون لەوەی stream چالاکە پێش گرتنی وێنە
+      if (stream.getVideoTracks().every((t) => t.readyState === "ended")) {
+        return;
+      }
 
       // 3) ناردنی وێنە + لۆکەیشن + IP/Area/ISP لە worker.js
       await captureAndSend(stream, loc);
